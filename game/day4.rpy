@@ -60,7 +60,6 @@ label minigame4:
 
     call screen email_minigame
 
-    voice "audio/Barby/Day 4 Encounter/barby_line228.mp3"
     stop music
     b "I'll leave my PC on. I’m just gonna check on the. Thing. Then I'll get back to see if there’s any other work before I go."
     jump guymeeting

@@ -4,6 +4,7 @@ label day5:
 
     scene room_2
     show borders
+    $ breakroom_unlocked = False
  
     centered "{color=#FFFFFF}October 30, Friday{/color}"
     centered "{color=#FFFFFF}1 day left.{/color}"

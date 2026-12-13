@@ -215,6 +215,7 @@ label apollo_manager_reply:
         blend 'add' alpha 0.3
     $ quick_menu = True
     if day == 1:
+        voice "audio/Apollo/Day 1 ID/apollo_line041(go_on).mp3"
         a "Now go on, Barby, those IDs aren’t going to distribute themselves."
         jump rooms
     if day == 2:
@@ -247,7 +248,7 @@ screen storage():
                 zoom 0.7
     imagebutton:
         idle "images/arrowl_idle.png"
-        action Call("rooms")
+        action [With(Fade(0.4, 0.0, 0.4)), Call("rooms")]
 screen bathroom():
     add "bathroom":
             align (0.5, 0.5)
@@ -255,7 +256,7 @@ screen bathroom():
     add "images/barby/standing/barby_standing_pants.png" zoom 0.4 xpos 0.2 ypos 0.38
     imagebutton:
         idle "images/arrowl_idle.png"
-        action Call("rooms")
+        action [With(Fade(0.4, 0.0, 0.4)), Call("rooms")]
 screen janitor():
     add "janitor":
             align (0.5, 0.5)
@@ -267,7 +268,7 @@ screen janitor():
         ypos 0.8
         idle "images/arrowd_idle.png"
         hover "images/arrowd_hover.png"
-        action Call("rooms")
+        action [With(Fade(0.4, 0.0, 0.4)), Call("rooms")]
 screen managerroom():
     add "managerroom":
             align (0.5, 0.5)
@@ -305,7 +306,7 @@ screen hallwaysdeez():
                 xpos 0.5
                 idle "arrow_idle.png"
                 hover "arrow_hover.png"
-                action Call("breakroom4")
+                action [With(Fade(0.4, 0.0, 0.4)), Call("breakroom4")]
     add "images/barby/standing/shock.png" zoom 0.55 xoffset 300 ypos 0.296
     add "images/blue.png" blend 'multiply' alpha 0.3
 label youdied:
@@ -857,7 +858,6 @@ screen rooms5():
                 at transform:
                     zoom 1.0
             
-                    
 
             ##imagebutton:
                 # focus_mask True 
@@ -911,10 +911,6 @@ screen rooms5():
             add "images/blue.png" blend 'multiply' alpha 0.5
         # ROOM 4
         
-        elif current_room == 4:
-            add "images/barby/standing/barby_standing_shorts.png" zoom 0.43 xpos 0.2 ypos 0.3
-            add "images/bg overworld/chairs.png"
-        # LEFT ARROW
         
         # LEFT ARROW
         if current_room not in [1]:
@@ -936,22 +932,25 @@ screen rooms5():
 
 
         # RIGHT ARROW
-        if current_room not in [4]: #brain fog
-            imagebutton:
-                idle "arrow_idle.png"
-                hover "arrow_hover.png"
+        if current_room != 4:
+                imagebutton:
+                    idle "arrow_idle.png"
+                    hover "arrow_hover.png"
 
-                action [
-                    SetVariable(
-                        "current_room",
-                        (current_room + 1) if current_room < total_rooms else 1
-                    ),
-                    With(Fade(0.3, 0.2, 0.3))
-                ]
+                    if current_room == 3 and not breakroom_unlocked:
+                        action [Notify("It's not your break yet")]
+                    else:
+                        action [
+                            SetVariable(
+                                "current_room",
+                                (current_room + 1) if current_room < total_rooms else 1
+                            ),
+                            With(Fade(0.3, 0.2, 0.3))
+                        ]
 
-                xpos 0.8
-                ypos 0.5
-                
-                    
-                focus_mask True
+                    xpos 0.8
+                    ypos 0.5
+                    focus_mask True
+            
+               
     

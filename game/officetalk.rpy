@@ -95,6 +95,7 @@ label mjtalking:
                     voice "audio/Barby/Day 1 OW/barby_line061.mp3"
                     b "Just to make sure— with the whole name being faded and everything— what exactly {i}is{/i} your job title?"
                     voice "audio/MJ/Day 1 OW/MJ_line010.mp3"
+                    show m worriedt at jumper
                     m "Hmm? What do you mean?"
                     show m happyt at downward
                     voice "audio/MJ/Day 1 OW/MJ_line011.mp3"
@@ -133,9 +134,10 @@ label mjtalking:
                     show m defaultt at jumper
                     voice "audio/MJ/Day 1 OW/MJ_line015.mp3"
                     m "It’s all been fine and dandy on my end!"
+                    show m worriedt at downward
                     voice "audio/MJ/Day 1 OW/MJ_line016.mp3"
                     m "Though the recent uptick in work has left me with less time to practice my music, which is a bummer."
-                    show m default
+                    show m worried
                     voice "audio/Barby/Day 1 OW/barby_line068.mp3"
                     b "Aw, I’m sorry to hear that. Hopefully you can play some more... after this project? I mean- I’d love to hear you play!"
                     show m happyt at jumper
@@ -164,23 +166,29 @@ label mjtalking:
                     b "Oh, phew."
                     voice "audio/Barby/Day 1 OW/barby_line074.mp3"
                     b "... wait...! Have you been doing that this whole conversation?!"
-                    show m happyt at jumper
+                    show m worriedt at jumper
                     voice "audio/MJ/Day 1 OW/MJ_line021.mp3"
                     m "xD"
                     show m default at downward
                     
         voice "audio/Barby/Day 1 OW/barby_line075.mp3"
         b "Alright, gotta go check on some things!"
+        show m happyt at jumper
         voice "audio/MJ/Day 1 OW/MJ_line022.mp3"
         m "Okay! Let me know if you need help!"
+       
         voice "audio/Barby/Day 1 OW/barby_line076.mp3"
+        show m happy at jumper
         b "Let me know if—! Aww man."
         voice "audio/MJ/Day 1 OW/MJ_line023.mp3"
+        show m defaultt
         m "I win, heh."
+        show m default
         $ quick_menu = False
 
     else: 
         $ quick_menu = True
+        scene mjcubicle
         m "I'm a little busy right now..."
         
 
@@ -409,11 +417,15 @@ label kendratalking:
                 
                     # return to choices
         voice "audio/Barby/Day 1 OW/barby_line105.mp3"
+        
         b "Well, I hope you the best, uh, finishing up what you gotta do before the meet!"
         voice "audio/Kendra/Day 1 OW/kendra_line035.mp3"
+        show ken awkwardt
         k "Ah! You’re going? Thank... thank you!"
+        show ken awkward
         jump rooms
     else:
+        scene kendraintro
         k "I'm a little busy right now..."
         jump rooms
 #DEEZ

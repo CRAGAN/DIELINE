@@ -52,14 +52,18 @@ label deezandapollo:
         #VA: Almost like he’s hyperventilating, like its very clear he is pretending he likes it but doing a terrible job at it 
         show de thinkingt
         d "I want it. So bad. I just... I’ll keep it."
+        show de thinking
         show apo defaultt at up
         a "Ah! Erm... okay! Do what you want with it, alright?"
         show de defaultt
+        show apo default
         d "A firm nation." 
-        show apo default at jumper
+        
         show de default at jump
         b "Hiya, folks! Do you need anything?"
+        show apo defaultt
         a "Oh! Hi, Barby! Just talking about the IDs. What’s up?"
+        show apo default
         default aboutids = False
         default ears = False
         default smalltalk = False
@@ -308,6 +312,7 @@ label mjandkendra:
                     show ken awkwardt at jumper
                     k "R-right; I cut my break in half so I can spend the rest of it finishing things."
                     show m defaultt
+                    show ken awkward at jumper
                     m "I can help if you need?" 
                     show m default
                     b "I can help, too...!"
@@ -883,6 +888,9 @@ label deeztalking22:
         xoffset 250
     a "Hi everyone! What're we talking about? :D" 
     show apo happy
+    show de default:
+        easein 0.5  xoffset -170 
+        
     show ken defaultt at left
     k "Barby was just greeting Deez!"
     show ken default

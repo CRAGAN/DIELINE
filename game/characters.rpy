@@ -49,6 +49,12 @@ image ken angryt = At(
     Transform(zoom=0.8),
     sprite_highlight("Kendra")
 )
+image ken what = At(
+    Animation("images/kendra/kendrawhat.png", 0.15, 
+    "images/kendra/kendrawhat2.png", 0.15,),
+    Transform(zoom=0.8),
+    sprite_highlight("Kendra")
+)
 image ken surprisedt = At(
     Animation("images/kendra/kendra surprised.png", 0.15, 
     "images/kendra/kendra surprisedm.png", 0.15,),

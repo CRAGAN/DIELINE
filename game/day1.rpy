@@ -202,6 +202,11 @@ label rooms:
 
 label meeting:
     $ talked = 0
+    stop music fadeout 1.0
+    voice "audio/Day1_TM Waiting for Barby.mp3"
+    scene black with fade
+    centered "{nw}"
+    
     play music "audio/Music/Working Overtime 2m.mp3" loop fadein 1.0
     scene meetingroom 
     show borders
@@ -210,6 +215,7 @@ label meeting:
     show apo defaultt at center:
         xoffset -150
     with fade
+    $ quick_menu = True
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line043.mp3"
     a "Hello everyone! I’m so glad you all made it! It’s nice to see you all again, it’s been such a long time!"
     show ken defaultt at left
@@ -255,8 +261,10 @@ label meeting:
     d "That’s the real wobble bobble."
     show de default
     voice "audio/Kendra/Day 1 TM/kendra_line038.mp3"
+    show ken awkwardt
     k "Did– did you mean informants or-? {i}And I didn’t say anything about him hating it—{/i}"
-    show de defaultt
+    show de shyt
+    show ken awkward
     voice "audio/Deez/Day 1 TM/deez_line037.mp3"
     d "I meant what I said, and I said what I meant."
     show de shy
@@ -269,22 +277,27 @@ label meeting:
     show apo awkwardt
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line048.mp3"
     a "So uhm unfortunately, this is what happened to my left hand..."
+    stop music fadeout 1.0
+    $ quick_menu = False
+    show apollarm with fade
     show m hmt
     show apo awkward
     #CG_She rolls up her sleeves and reveals super scarred left arm from hand till shoulder
     voice "audio/MJ/Day 1 TM/MJ_line025.mp3"
-    m "Oh goodness."
+    m_sub "Oh goodness."
     show m hm
     show de surprised
     voice "audio/Deez/Day 1 TM/deez_line038.mp3"
     #VA: genuinely shocked but trying to be nonchalant, like a short sigh/exhale
-    d "..."
+    d_sub "..."
     show ken worried
     voice "audio/Kendra/Day 1 TM/kendra_line039.mp3"
-    k "Agh..."
+    k_sub "Agh..."
     voice "audio/Barby/Day 1 TM/barby_line148.mp3"
-    b "Yeah..." 
+    b_sub "Yeah..." 
+    hide apollarm with fade
     show apo awkwardt
+    $ quick_menu = True
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line049.mp3"
     a "And you all already know what happened to Barby’s leg—"
     show apo awkward
@@ -333,6 +346,7 @@ label meeting:
     voice "audio/MJ/Day 1 TM/MJ_line029.mp3"
     m "By the way, Deez... Prozempic isn’t really a thing. Ozempic doesn’t produce Prozac as far as I’m aware." 
     show de angryt
+    show m hm
     voice "audio/Deez/Day 1 TM/deez_line040.mp3"
     d "Errrgh... noted..." 
     voice "audio/Deez/Day 1 TM/deez_line041.mp3"
@@ -373,6 +387,7 @@ label meeting:
     
     "..."
     $ quick_menu = False
+    play music "audio/Music/Working Overtime 2m.mp3" loop fadein 1.0
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line058.mp3"
     scene meetingbg
     show overlay:
@@ -387,60 +402,99 @@ label meeting:
     with fade
     a_sub "Ahem! Hello, I am the big boss here to give you your project! Ask me anything!"
     voice "audio/Barby/Day 1 TM/barby_line156.mp3"
-    
+    show apol neutral
+    show barb happy
+    show dee pensive
+    show mjj happy
+    show kend pensive
     b_sub "Hiya big boss! I have a few questions to ask, such as what {i}is{/i} our client’s new product we’re supposed to market?"
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line059.mp3"
+    show apol happy
+    show barb neutral
     a_sub "Oh, silly manager, it’s not a product, it’s a lifestyle!" 
     voice "audio/Barby/Day 1 TM/barby_line157.mp3"
+    show apol happy
+    show barb happy
     b_sub "Okay, what is this lifestyle we are trying to promote?"
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line060.mp3"
     a_sub "It’s a life changing lifestyle to promote healthier and happier clients! A way of existence, if you will."
     voice "audio/Kendra/Day 1 TM/kendra_line044.mp3"
+    show kend shocked
+    show apol pensive
     k_sub "Wait what? How—how are we supposed to promote this?"
     voice "audio/Barby/Day 1 TM/barby_line158.mp3"
+    show kend sad
+    show barb shocked
     b_sub "Stay in character, please...!"
     voice "audio/Kendra/Day 1 TM/kendra_line045.mp3"
+    show kend happy
+    show barb neutral
     k_sub "O...okay! How are we supposed to promote this, big boss?"
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line061.mp3"
+    show apol happy
+    show dee sad
     a_sub "By promoting the lifestyle with the same great enthusiasm you’re bringing into this meeting right now!"
     voice "audio/MJ/Day 1 TM/MJ_line031.mp3"
+    show mjj sad
     m_sub "Ah. So it’s not an actual... item?"
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line062.mp3"
+    show apol pensive
+    show mjj neutral
     a_sub "Oh, it is! But it’s more than that." 
     voice "audio/Deez/Day 1 TM/deez_line042.mp3"
+    show dee pensive
+    show kend neutral
     d_sub "Raising my hand."
+    show apol happy
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line063.mp3"
     a_sub "Yes, little sweet intern—"
+    show barb sad
     voice "audio/Barby/Day 1 TM/barby_line159.mp3"
+    show apol shocked
     b_sub "Noo....he’s Apollo..."
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line064.mp3"
+    show apol sad
+    show barb neutral
     a_sub "Ough—I’m sorry—"
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line065.mp3"
+    show apol pensive
     a_sub "I mean manager!" 
     voice "audio/Deez/Day 1 TM/deez_line043.mp3"
+    show dee sad
     d_sub "Oh. Um. Uh..."
     voice "audio/Deez/Day 1 TM/deez_line044.mp3"
+    show dee happy
     d_sub "Aaa... Ohh! Ohhhh! S-So we weren’t given any information but have to do it, anyway? That’s like... a paradox."
     voice "audio/Deez/Day 1 TM/deez_line045.mp3"
+    show dee sad
     d_sub "Deez would know what that means..."
     voice "audio/Deez/Day 1 TM/deez_line046.mp3"
+    show dee happy
     d_sub "But Apollo, me, doesn’t know what we’re supposed to do?" 
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line066.mp3"
+    show apol happy
     a_sub "Haha, no, no! Not if you think {i}outside{/i} the box."
     voice "audio/Kendra/Day 1 TM/kendra_line046.mp3"
+    show apol sad
+    show kend neutral
     k_sub "B—but. Ahem. In character. How the heck are we supposed to think outside the box, i-if— If we don’t even know what we’re doing?"
     voice "audio/Kendra/Day 1 TM/kendra_line047.mp3"
+    show kend sad
     k_sub "This—This doesn’t make any sense at all! Why are they so vague? I—I don’t like this! Ugh... this is g—gonna make everything harder..."
     voice "audio/MJ/Day 1 TM/MJ_line032.mp3"
+    show mjj sad
     m_sub "I’m sorry you’re going through this confusion. Let me think of what I can do to help."
     voice "audio/Deez/Day 1 TM/deez_line047.mp3"
+    show dee sad
     d_sub "Since everyone is no longer doing voices I will stop doing voices, too."
     voice "audio/Barby/Day 1 TM/barby_line160.mp3"
+    show barb sad
     b_sub "Aw man."
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line067.mp3"
+    show apol happy
     a_sub "It’s okay, Barbyyy! You’ll get ‘em next time."
     voice "audio/MJ/Day 1 TM/MJ_line033.mp3"
-
+    
     m_sub "Maybe I can ask the client directly to help ease the situation."
     voice "audio/Deez/Day 1 TM/deez_line048.mp3"
     d_sub "Well, {i}yeah{/i} MJ, that’s what a marketing employee’s {i}supposed{/i} to do, haha. Hah."
@@ -450,20 +504,33 @@ label meeting:
     m_sub "Thanks for your cooperation and understanding. The intern’s right! We just have to figure it out, then it’ll be fine."
     voice "audio/Deez/Day 1 TM/deez_line050.mp3"
     d_sub "{i}Yeah. I’m always right.{/i}"
-
+    show apol happy
+    show barb neutral
+    show dee neutral
+    show mjj neutral
+    show kend pensive
+    
     voice "audio/Kendra/Day 1 TM/kendra_line048.mp3"
     k_sub "O–okay, I think? None of you are, err, really helping here! Is there anything else they said that was important?"
-    voice "audio/Apollo/Day 1 Team Meeting/apollo_line068.mp3"
+    voice "audio/Apollo/Day 1 Team Meeting/apollo_line68a.mp3"
+    show apol sad
     a_sub "I’m sorry but... I really didn’t get anything other than it being such a {i} convenient and life changing product that will make consumers feel sweeter than the sweet release{/i}."
     voice "audio/MJ/Day 1 TM/MJ_line035.mp3"
+    show mjj pensive
     m_sub "...Death reference? Was that just an Apollo thing or...?"
     voice "audio/Barby/Day 1 TM/barby_line161.mp3"
+    show barb pensive
     b_sub "No, they actually said that. She told me earlier."
     voice "audio/MJ/Day 1 TM/MJ_line036.mp3"
+    show mjj shocked
     m_sub "They ACTUALLY said that?"
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line068.mp3"
+    show apol pensive
+    show mjj pensive
     a_sub "Yeah, no. They did." 
     voice "audio/Kendra/Day 1 TM/kendra_line049.mp3"
+    show mjj neutral
+    show kend sad
     k_sub "Okay—I think we need to make a game plan now, we can’t just sit by and—and not do anything!"
     voice "audio/MJ/Day 1 TM/MJ_line037.mp3"
     m_sub "That's about right! Honestly, if we can do this as efficiently as possible, it'll be smooth sailing from here."
@@ -513,9 +580,9 @@ label meeting:
     d_sub "If you read my resume, you’d know I already know how to do all of that. But... If you want."
     voice "audio/Apollo/Day 1 Team Meeting/apollo_line075.mp3"
     a_sub "Great!"
-    voice "audio/Apollo/Day 1 Team Meeting/apollo_line077.mp3"
+    voice "audio/Apollo/Day 1 Team Meeting/apollo_line076.mp3"
     a_sub "Barby, you can sort through what other SFC departments might be contacting us about! As well as filling out any forms we might need."
-    voice "audio/Apollo/Day 1 Team Meeting/apollo_line077.mp3"
+    voice "audio/Apollo/Day 1 Team Meeting/apollo_line078a.mp3"
     a_sub "Oh and maybe just checking on everyone, making sure they’re doing what they’re supposed to- Don’t worry, I’ll also be doing that with you!"
     voice "audio/Barby/Day 1 TM/barby_line164.mp3"
     b_sub "You got it!"
@@ -523,9 +590,9 @@ label meeting:
     a_sub "And I’ll be in charge of the overall presentation, organizing all the contact info, budget, timeline, and minutes of the meeting."
     voice "audio/MJ/Day 1 TM/MJ_line042.mp3"
     m_sub "Shouldn’t you have a secretary for that last one? Especially with your hand—"
-    voice "audio/Apollo/Day 1 Team Meeting/apollo_line080.mp3"
+    voice "audio/Apollo/Day 1 Team Meeting/apollo_line078.mp3"
     a_sub "Oh! Uh... I suppose you’re right. If Deez and Kendra finish up their mentoring thing, maybe he can do it? Would you, Deez?"
-    voice "audio/Apollo/Day 1 Team Meeting/apollo_line081.mp3"
+    voice "audio/Apollo/Day 1 Team Meeting/apollo_line079.mp3"
     a_sub "Aha, Not to take your assistant from you, Kendra?"
     voice "audio/Kendra/Day 1 TM/kendra_line057.mp3"
     k_sub "Huh!?"
@@ -543,8 +610,13 @@ label meeting:
     b_sub "That’s great!"
     voice "audio/Barby/Day 1 TM/barby_line166.mp3"
     b_sub "Wait... hold on..."
-
+    show apol happy
+    show barb neutral
+    show dee neutral
+    show mjj neutral
+    show kend neutral
     $ said = []
+    voice "audio/Day 1_TM Dialogue Choice.mp3"
     menu chat:
         set said
         "Digital Marketing":
@@ -552,17 +624,17 @@ label meeting:
             $ quick_menu = False
             voice "audio/Barby/Day 1 TM/barby_line167.mp3"
             b_sub "But... uh, how about digital marketing? Gathering the data of what an effective marketing campaign means nowadays, all of that..."
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line082.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line080.mp3"
             a_sub "Oh... you’re right. Dave used to be pretty good at that."
             voice "audio/Kendra/Day 1 TM/kendra_line059.mp3"
             k_sub "I-I used to do that for a volunteering program that I was handling once."
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line083.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line081.mp3"
             a_sub "You did? Wait... that’d be perfect! Could you, uh, handle that, too, Kendra?"
             voice "audio/Kendra/Day 1 TM/kendra_line060.mp3"
             k_sub "I mean... sure, haha! I could do that!"
             voice "audio/Barby/Day 1 TM/barby_line168.mp3"
             b_sub "Great!"
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line084.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line082.mp3"
             a_sub "Is there anything else?"
             voice "audio/Barby/Day 1 TM/barby_line169.mp3"
             b_sub "Hm..."
@@ -590,15 +662,15 @@ label meeting:
             $ quick_menu = False
             voice "audio/Barby/Day 1 TM/barby_line170.mp3"
             b_sub "How about... social media? It’s pretty big when it comes to advertising nowadays... Do we have anyone who’s good with that?"
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line085.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line083.mp3"
             a_sub "Haha... Well, not me... Deez, you’re probably the youngest one here, right?"
             voice "audio/Deez/Day 1 TM/deez_line056.mp3"
             d_sub "No—"
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line086.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line084.mp3"
             a_sub "Would you be able to do anything about that?"
             voice "audio/Deez/Day 1 TM/deez_line057.mp3"
             d_sub "I’m... yes. I’m very social."
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line087.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line085.mp3"
             a_sub "Great!" 
             voice "audio/Kendra/Day 1 TM/kendra_line061.mp3"
             k_sub "Um... I-I don’t know if..."
@@ -608,17 +680,17 @@ label meeting:
             m_sub "I mean, I’d offer to help but I just don’t know too much about that myself, either! My expertise lies somewhere else, sadly."
             voice "audio/Kendra/Day 1 TM/kendra_line062.mp3"
             k_sub "... I-I could help him out with that if needed, haha... sometimes I have to, um, help with social media sites of the programs I’m part of."
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line088.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line086.mp3"
             a_sub "Oh! Um... that’s great! Well, if you want, you could handle that, too!"
             voice "audio/Kendra/Day 1 TM/kendra_line063.mp3"
             k_sub "Sure...!"
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line089.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line087.mp3"
             a_sub "If that’s okay with you, Deez?"
             voice "audio/Deez/Day 1 TM/deez_line058.mp3"
             d_sub "I can help her..."
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line090.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line088.mp3"
             a_sub "Perfect."
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line091.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line089.mp3"
             a_sub "Okie dokie, is that everything?"
             voice "audio/Barby/Day 1 TM/barby_line171.mp3"
             b_sub "Um... let me see..."
@@ -629,6 +701,7 @@ label meeting:
                 b_sub "That’s everything I can think of right now."
                 voice "audio/Apollo/Day 1 Team Meeting/apollo_line099.mp3"
                 a_sub "Wonderful! I think that’s all for our meeting?"
+                voice "audio/MJ/Day 1 TM/MJ_line051.mp3"
                 m_sub "Yeah."
                 voice "audio/Deez/Day 1 TM/deez_line061.mp3"
                 d_sub "Yes."
@@ -647,7 +720,7 @@ label meeting:
             $ quick_menu = False
             voice "audio/Barby/Day 1 TM/barby_line172.mp3"
             b_sub "We’re gonna have some deliveries coming in from other departments, right? Or things we have to pick up from other buildings?"
-            voice "audio/Apollo/Day 1 Team Meeting/apollo_line092.mp3"
+            voice "audio/Apollo/Day 1 Team Meeting/apollo_line090.mp3"
             a_sub "You’re right! For this project and other things, correct?" 
             voice "audio/Apollo/Day 1 Team Meeting/apollo_line091.mp3"
             a_sub "Who’s gonna be in charge of going down and getting them?"

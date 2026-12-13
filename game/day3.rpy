@@ -265,14 +265,7 @@ label encounter3:
 
     scene black
     pause 2.0
-    scene mj sohot:
-        zoom 1.2
-        easein 40 zoom 1.0
-    with fade
-    #mj play flute
-    pause 3.0
-    voice "audio/MJ/Day 3 Encounter/MJ_line076.mp3"
-
+   
     scene mj_scene
     $ renpy.pause(47)
     # m_sub "!"
